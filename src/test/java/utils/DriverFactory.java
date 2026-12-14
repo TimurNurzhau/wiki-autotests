@@ -24,6 +24,24 @@ public class DriverFactory {
     private static final int TIMEOUT_SECONDS = ConfigReader.getInt("timeout");
 
     /**
+     * Описательный User-Agent для обхода блокировки Wikimedia.
+     *
+     * Wikipedia (Wikimedia Foundation) с 2010 года требует, чтобы все
+     * автоматизированные клиенты отправляли User-Agent с идентификацией
+     * и контактом оператора. Headless Chrome в CI отправляет стандартный
+     * «безликий» User-Agent, и Wikimedia блокирует такие запросы (403/429)
+     * или возвращает страницу "Wikimedia Error".
+     *
+     * Формат рекомендуется такой:
+     *   <client>/<version> (<contact>) <library>/<version>
+     * Контакт — email или URL репозитория.
+     */
+    private static final String USER_AGENT =
+            "WikiAutotests/1.0 (https://github.com/TimurNurzhau/wiki-autotests; "
+                    + "contact: TimurNurzhau@users.noreply.github.com) "
+                    + "Selenium/4.21.0";
+
+    /**
      * Создаёт и возвращает настроенный WebDriver.
      */
     public static WebDriver createDriver() {
@@ -37,6 +55,12 @@ public class DriverFactory {
                 chromeOptions.addArguments("--start-maximized");
                 chromeOptions.addArguments("--disable-notifications");
                 chromeOptions.addArguments("--remote-allow-origins=*");
+                // Описательный User-Agent — обязателен для Wikipedia
+                chromeOptions.addArguments("--user-agent=" + USER_AGENT);
+                // Скрываем признаки автоматизации (на всякий случай)
+                chromeOptions.addArguments("--disable-blink-features=AutomationControlled");
+                chromeOptions.setExperimentalOption("excludeSwitches",
+                        new String[]{"enable-automation"});
                 applyHeadlessIfNeeded(chromeOptions);
                 driver = new ChromeDriver(chromeOptions);
                 break;
@@ -46,6 +70,8 @@ public class DriverFactory {
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
                 firefoxOptions.addArguments("--width=1920");
                 firefoxOptions.addArguments("--height=1080");
+                // Описательный User-Agent для Firefox
+                firefoxOptions.addPreference("general.useragent.override", USER_AGENT);
                 applyHeadlessIfNeeded(firefoxOptions);
                 driver = new FirefoxDriver(firefoxOptions);
                 break;
