@@ -1,6 +1,7 @@
 package pages.web;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -31,12 +32,25 @@ public class MainPage {
 
     /**
      * Вводит поисковый запрос в строку поиска и нажимает Enter.
-     * После этого браузер перейдёт на страницу результатов поиска или сразу на статью.
+     *
+     * ВАЖНО: значение устанавливается через JavaScript, а не через sendKeys.
+     * Причина: Wikipedia при фокусе на поле поиска перерисовывает DOM (подгружает
+     * выпадающий список саджестов), из-за чего sendKeys по буквам падает с
+     * StaleElementReferenceException. Через JS значение ставится сразу целиком.
      */
     public void searchFor(String query) {
-        WebElement searchField = wait.until(ExpectedConditions.visibilityOfElementLocated(SEARCH_INPUT));
-        searchField.clear();
-        searchField.sendKeys(query);
+        WebElement searchField = wait.until(ExpectedConditions.elementToBeClickable(SEARCH_INPUT));
+
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        // Устанавливаем значение целиком — без посимвольного sendKeys
+        js.executeScript("arguments[0].value = arguments[1];", searchField, query);
+        // Сообщаем странице, что значение изменилось (Wikipedia слушает событие 'input')
+        js.executeScript(
+                "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));",
+                searchField);
+
+        // Заново находим поле (на случай, если DOM всё-таки перерисовался) и жмём Enter
+        searchField = wait.until(ExpectedConditions.elementToBeClickable(SEARCH_INPUT));
         searchField.sendKeys(Keys.ENTER);
     }
 

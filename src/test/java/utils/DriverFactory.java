@@ -14,6 +14,10 @@ import java.time.Duration;
  * Фабрика браузеров.
  * Создаёт WebDriver по имени браузера из config.properties ("browser").
  * Драйверы скачиваются автоматически через WebDriverManager.
+ *
+ * Поддержка headless-режима:
+ *   - переменная окружения HEADLESS=true (используется в CI)
+ *   - или системное свойство -Dheadless=true
  */
 public class DriverFactory {
 
@@ -33,6 +37,7 @@ public class DriverFactory {
                 chromeOptions.addArguments("--start-maximized");
                 chromeOptions.addArguments("--disable-notifications");
                 chromeOptions.addArguments("--remote-allow-origins=*");
+                applyHeadlessIfNeeded(chromeOptions);
                 driver = new ChromeDriver(chromeOptions);
                 break;
 
@@ -41,6 +46,7 @@ public class DriverFactory {
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
                 firefoxOptions.addArguments("--width=1920");
                 firefoxOptions.addArguments("--height=1080");
+                applyHeadlessIfNeeded(firefoxOptions);
                 driver = new FirefoxDriver(firefoxOptions);
                 break;
 
@@ -59,6 +65,34 @@ public class DriverFactory {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(TIMEOUT_SECONDS));
 
         return driver;
+    }
+
+    /**
+     * Если запуск в CI (переменная окружения HEADLESS=true или -Dheadless=true),
+     * добавляет в опции браузера флаги для headless-режима.
+     */
+    private static void applyHeadlessIfNeeded(ChromeOptions options) {
+        if (isHeadless()) {
+            options.addArguments("--headless=new");
+            options.addArguments("--no-sandbox");
+            options.addArguments("--disable-dev-shm-usage");
+            options.addArguments("--disable-gpu");
+        }
+    }
+
+    private static void applyHeadlessIfNeeded(FirefoxOptions options) {
+        if (isHeadless()) {
+            options.addArguments("-headless");
+        }
+    }
+
+    private static boolean isHeadless() {
+        String env = System.getenv("HEADLESS");
+        if (env != null && env.equalsIgnoreCase("true")) {
+            return true;
+        }
+        String prop = System.getProperty("headless");
+        return prop != null && prop.equalsIgnoreCase("true");
     }
 
     /**
