@@ -70,10 +70,16 @@ public class DriverFactory {
     /**
      * Если запуск в CI (переменная окружения HEADLESS=true или -Dheadless=true),
      * добавляет в опции браузера флаги для headless-режима.
+     *
+     * ВАЖНО: --window-size=1920,1080 обязателен. Headless Chrome по умолчанию
+     * стартует с viewport ~800x600, и тогда Wikipedia (Vector 2022 skin) сворачивает
+     * строку поиска в иконку — #searchInput перестаёт быть кликабельным,
+     * и тесты падают по таймауту. С явным размером окна DOM совпадает с локальным.
      */
     private static void applyHeadlessIfNeeded(ChromeOptions options) {
         if (isHeadless()) {
             options.addArguments("--headless=new");
+            options.addArguments("--window-size=1920,1080");
             options.addArguments("--no-sandbox");
             options.addArguments("--disable-dev-shm-usage");
             options.addArguments("--disable-gpu");
