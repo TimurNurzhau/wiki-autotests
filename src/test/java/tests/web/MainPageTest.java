@@ -16,7 +16,8 @@ public class MainPageTest extends BaseWebTest {
      */
     @Test(priority = 1, description = "Главная страница Wikipedia открывается и имеет корректный заголовок")
     public void mainPageTitleIsCorrect() {
-        String title = driver.getTitle();
+        MainPage mainPage = new MainPage(driver);
+        String title = mainPage.getPageTitle();
         Assert.assertTrue(title.contains("Wikipedia"),
                 "Ожидалось, что title содержит 'Wikipedia', а получили: " + title);
     }

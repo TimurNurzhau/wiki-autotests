@@ -50,7 +50,8 @@ public class SearchArticleMobileTest extends BaseMobileTest {
     }
 
     /**
-     * Сценарий 3: тап по результату поиска открывает экран статьи.
+     * Сценарий 3: тап по результату поиска открывает экран статьи,
+     * и видны нативные признаки статьи (нижняя панель, тулбар).
      */
     @Test(priority = 3,
             description = "Тап по результату поиска открывает экран статьи")
@@ -66,6 +67,9 @@ public class SearchArticleMobileTest extends BaseMobileTest {
         ArticleScreen articleScreen = new ArticleScreen(driver);
         Assert.assertTrue(articleScreen.isArticleScreenDisplayed(),
                 "Экран статьи не открылся после тапа по результату поиска");
+
+        Assert.assertTrue(articleScreen.isToolbarSearchButtonDisplayed(),
+                "Тулбар статьи с кнопкой 'Search Wikipedia' не отображается");
     }
 
     /**
