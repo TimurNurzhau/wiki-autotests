@@ -216,6 +216,24 @@ mvn test "-Dtest=MainScreenTest,SearchArticleMobileTest"
 
 > Appium Server должен быть запущен **до** старта тестов. Терминал с `appium` не закрывай.
 
+### Как проверить, что мобильные тесты действительно запустились
+
+При запуске обеих мобильных групп TestNG должен показать результаты классов
+`tests.mobile.MainScreenTest` и `tests.mobile.SearchArticleMobileTest`:
+по 4 теста в каждом классе, всего **8 тестов, 0 failures, 0 errors, 0 skipped**.
+
+В `target/surefire-reports/` находятся агрегированные отчёты Maven, например:
+- `TestSuite.txt` — сводка запуска;
+- `TEST-TestSuite.xml` — XML-отчёт Surefire;
+- `testng-results.xml` — TestNG-результаты с именами мобильных классов.
+
+Обычная команда `mvn test` запускает только веб-suite из `testng.xml`.
+Для мобильных тестов запускай команду с `-Dtest`, указанную выше; наличие
+мобильных классов в исходниках само по себе не означает, что они вошли в этот
+веб-suite. Если после мобильной команды в отчёте нет перечисленных мобильных
+классов, проверь, что команда завершилась успешно и что Appium Server и
+эмулятор были доступны во время запуска.
+
 ## Покрытые сценарии
 
 ### Веб-тесты (5 уникальных сценариев)
@@ -430,8 +448,8 @@ target/surefire-reports/
 
 Основные файлы:
 - `index.html` — сводный HTML-отчёт
-- `tests.web.MainPageTest.txt` — текстовый отчёт по классу
-- `tests.mobile.MainScreenTest.txt` — то же для мобильных
+- `TestSuite.txt` — агрегированный текстовый отчёт Maven
+- `TEST-TestSuite.xml` — XML-отчёт Surefire
 - `testng-results.xml` — XML с результатами
 
 Открыть HTML-отчёт:
