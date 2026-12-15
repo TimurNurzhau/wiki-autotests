@@ -24,10 +24,10 @@ public class MainScreenTest extends BaseMobileTest {
     }
 
     /**
-     * Сценарий 2: видны все 5 нижних вкладок навигации.
+     * Сценарий 2: видны основные вкладки нижней навигации.
      */
     @Test(priority = 2,
-            description = "В нижней навигации отображаются все 5 вкладок: Home, Saved, Search, Activity, More")
+            description = "В нижней навигации отображаются вкладки Home и Search")
     public void bottomNavigationTabsAreDisplayed() {
         MainScreen mainScreen = new MainScreen(driver);
 

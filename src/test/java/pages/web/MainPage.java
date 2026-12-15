@@ -22,7 +22,6 @@ public class MainPage {
 
     // Локаторы элементов главной страницы
     private static final By SEARCH_INPUT = By.id("searchInput");
-    private static final By SEARCH_BUTTON = By.id("searchButton");
     private static final By ARTICLE_COUNT = By.id("articlecount");
 
     public MainPage(WebDriver driver) {
