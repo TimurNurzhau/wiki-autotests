@@ -2,7 +2,9 @@ package pages.mobile;
 
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import utils.ConfigReader;
@@ -39,7 +41,7 @@ public class ArticleScreen {
         try {
             return wait.until(ExpectedConditions.visibilityOfElementLocated(
                     AppiumBy.id(ACTIONS_CONTAINER_ID))).isDisplayed();
-        } catch (Exception e) {
+        } catch (TimeoutException e) {
             return false;
         }
     }
@@ -52,7 +54,7 @@ public class ArticleScreen {
         try {
             return wait.until(ExpectedConditions.visibilityOfElementLocated(
                     AppiumBy.id(TOOLBAR_SEARCH_BUTTON_ID))).isDisplayed();
-        } catch (Exception e) {
+        } catch (TimeoutException e) {
             return false;
         }
     }
@@ -61,11 +63,17 @@ public class ArticleScreen {
      * Прокручивает статью вниз (свайп вверх по WebView).
      */
     public void scrollDown() {
+        Dimension size = driver.manage().window().getSize();
+        int left = (int) (size.width * 0.1);
+        int top = (int) (size.height * 0.25);
+        int width = (int) (size.width * 0.8);
+        int height = (int) (size.height * 0.5);
+
         Map<String, Object> params = new HashMap<>();
-        params.put("left", 100);
-        params.put("top", 500);
-        params.put("width", 880);
-        params.put("height", 1000);
+        params.put("left", left);
+        params.put("top", top);
+        params.put("width", width);
+        params.put("height", height);
         params.put("direction", "up");
         params.put("percent", 0.75);
         driver.executeScript("mobile: swipeGesture", params);

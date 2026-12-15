@@ -4,6 +4,7 @@ import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import utils.ConfigReader;
@@ -66,7 +67,7 @@ public class SearchScreen {
         try {
             return wait.until(ExpectedConditions.visibilityOfElementLocated(
                     AppiumBy.id(SEARCH_INPUT_ID))).isDisplayed();
-        } catch (Exception e) {
+        } catch (TimeoutException e) {
             return false;
         }
     }
@@ -106,7 +107,7 @@ public class SearchScreen {
         try {
             return wait.until(ExpectedConditions.visibilityOfElementLocated(
                     AppiumBy.id(SEARCH_RESULTS_ID))).isDisplayed();
-        } catch (Exception e) {
+        } catch (TimeoutException e) {
             return false;
         }
     }
@@ -119,7 +120,7 @@ public class SearchScreen {
             wait.until(ExpectedConditions.presenceOfElementLocated(
                     AppiumBy.androidUIAutomator("new UiSelector().text(\"" + title + "\")")));
             return true;
-        } catch (Exception e) {
+        } catch (TimeoutException e) {
             return false;
         }
     }

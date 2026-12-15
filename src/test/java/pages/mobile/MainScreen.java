@@ -3,6 +3,7 @@ package pages.mobile;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import utils.ConfigReader;
@@ -44,7 +45,7 @@ public class MainScreen {
             return wait.until(ExpectedConditions.visibilityOfElementLocated(
                             AppiumBy.androidUIAutomator("new UiSelector().text(\"Home\")")))
                     .isDisplayed();
-        } catch (Exception e) {
+        } catch (TimeoutException e) {
             return false;
         }
     }
@@ -57,7 +58,7 @@ public class MainScreen {
             return wait.until(ExpectedConditions.visibilityOfElementLocated(
                             AppiumBy.androidUIAutomator("new UiSelector().text(\"Search\")")))
                     .isDisplayed();
-        } catch (Exception e) {
+        } catch (TimeoutException e) {
             return false;
         }
     }
@@ -70,7 +71,7 @@ public class MainScreen {
             return wait.until(ExpectedConditions.visibilityOfElementLocated(
                             AppiumBy.androidUIAutomator("new UiSelector().text(\"Featured article\")")))
                     .isDisplayed();
-        } catch (Exception e) {
+        } catch (TimeoutException e) {
             return false;
         }
     }

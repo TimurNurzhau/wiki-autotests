@@ -3,6 +3,7 @@ package pages.web;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import utils.ConfigReader;
@@ -46,7 +47,7 @@ public class ArticlePage {
     public boolean isContentDisplayed() {
         try {
             return wait.until(ExpectedConditions.visibilityOfElementLocated(ARTICLE_CONTENT)).isDisplayed();
-        } catch (Exception e) {
+        } catch (TimeoutException e) {
             return false;
         }
     }
@@ -57,7 +58,7 @@ public class ArticlePage {
     public boolean isArticlePage() {
         try {
             return wait.until(ExpectedConditions.visibilityOfElementLocated(EDIT_LINK)).isDisplayed();
-        } catch (Exception e) {
+        } catch (TimeoutException e) {
             return false;
         }
     }
